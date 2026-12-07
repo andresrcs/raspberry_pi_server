@@ -42,6 +42,18 @@
       group: root
       mode: "0655"
 
+- name: Create symlinks for Pandoc
+  file:
+    path: "{{ item.path }}"
+    src: "{{ item.src }}"
+    state: link
+    force: true
+  with_items:
+    - path: /usr/local/shiny-server/ext/pandoc/pandoc
+      src: /usr/bin/pandoc
+    - path: /usr/local/shiny-server/ext/pandoc/pandoc-citeproc
+      src: /usr/bin/pandoc-citeproc-preamble
+
 - name: Create symlinks for the Shiny sample apps
   file:
     path: "{{ item.path }}"
