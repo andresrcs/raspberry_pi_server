@@ -71,12 +71,12 @@
       line: 'After=network-online.target nss-lookup.target'
       state: present
     notify: restart_nginx
-    when: ansible_distribution == 'Debian'
+    when: ansible_facts['distribution'] == 'Debian'
 
   - name: Restart daemon
     systemd:
       daemon_reload: true
     changed_when: false
-    when: ansible_distribution == 'Debian'
+    when: ansible_facts['distribution'] == 'Debian'
 
   when: nginx_file_check.stat.exists

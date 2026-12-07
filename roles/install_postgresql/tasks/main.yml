@@ -34,8 +34,8 @@
   meta: flush_handlers
 
 - name: Configure PostgreSQL options
-  postgresql_set:
-    name: "{{ item.name }}"
+  community.postgresql.postgresql_alter_system:
+    param: "{{ item.name }}"
     value: "{{ item.value }}"
   with_items:
     - name: listen_addresses

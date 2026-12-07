@@ -42,9 +42,7 @@ postgres_password: 'very_secure_password'
 postgresql_rules:
   - { contype: local, users: postgres, address: samehost, method: trust }
   - { contype: local, users: all, address: samehost, method: trust }
-  - { contype: hostssl, users: all, address: 0.0.0.0/0, method: scram-sha-256 }
   - { contype: host, users: all, address: 0.0.0.0/0, method: scram-sha-256 }
-  - { contype: hostssl, users: all, address: '::0/0', method: scram-sha-256 }
   - { contype: host, users: all, address: '::0/0', method: scram-sha-256 }
   - { contype: host, users: all, address: 127.0.0.1/32, method: scram-sha-256 }
   - { contype: host, users: all, address: '::1/128', method: scram-sha-256 }
@@ -62,7 +60,7 @@ r_version: ''       # e.g. '4.3.3'. Currently, you can only choose the R version
                     # installed with rig or compiled (with both 'use_r4pi' and 'use_rig' set to false).
 
 # Shiny-server version to install
-shiny_server_version: 'v1.5.23.1030'
+shiny_server_version: 'v1.5.24.1047'
 
 # RStudio version to install
-rstudio_version: '2026.01.0+392'
+rstudio_version: '2026.12.0+294'

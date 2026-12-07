@@ -45,14 +45,15 @@
     - use_rig == false
 
 - block:
-    - name: Add R4Pi repo key
-      get_url:
-        url: https://pkgs.r4pi.org/dl/r4pi.asc
-        dest: /etc/apt/trusted.gpg.d/r4pi.asc
-
     - name: Add R4Pi apt source
-      apt_repository:
-        repo: "deb [ arch=arm64 ] http://debs.r4pi.org/{{ ansible_distribution_release }}/ {{ ansible_distribution_release }} main"
+      deb822_repository:
+        name: r4pi
+        types: deb
+        uris: "http://debs.r4pi.org/{{ ansible_facts['distribution_release'] }}/"
+        suites: "{{ ansible_facts['distribution_release'] }}"
+        components: main
+        architectures: arm64
+        signed_by: https://pkgs.r4pi.org/dl/r4pi.asc
         state: present
 
     - name: Install R4Pi

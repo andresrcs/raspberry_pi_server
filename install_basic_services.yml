@@ -32,6 +32,7 @@
           - g++
           - gcc
           - git
+          - python3-debian
         state: present
 
     - name: Install and configure Nginx
