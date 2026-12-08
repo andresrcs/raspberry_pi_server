@@ -13,6 +13,8 @@ liblzma-dev
 libssh-dev
 libblas-dev
 libopenblas-dev
+libopenblas64-dev
+libopenblas64-0-openmp
 liblapack-dev
 liblapack3
 libcurl4-openssl-dev
